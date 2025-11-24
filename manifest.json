@@ -5,6 +5,13 @@
   "version": "1.0",
   "description": "Personnalise la page Nouvel Onglet et le style de Google.com",
   
+  "icons": {
+    "16": "icons/frame.png",
+    "32": "icons/frame.png",
+    "48": "icons/frame.png",
+    "128": "icons/frame.png"
+  },
+  
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },
