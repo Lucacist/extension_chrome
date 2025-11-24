@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Générateur de gradient iOS 18</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 40px;
+            background: #000;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            color: white;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        .preview {
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        button {
+            padding: 12px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            background: rgba(59, 130, 246, 0.8);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        button:hover {
+            background: rgba(59, 130, 246, 1);
+            transform: scale(1.05);
+        }
+        .info {
+            margin-top: 20px;
+            padding: 16px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Générateur de gradient iOS 18</h1>
+        <p>Aperçu du dégradé pour la barre Chrome :</p>
+        
+        <div class="preview">
+            <canvas id="canvas" width="3840" height="200" style="width: 100%; height: auto;"></canvas>
+        </div>
+        
+        <button onclick="downloadImage()">📥 Télécharger theme_frame.png</button>
+        
+        <div class="info">
+            <strong>📋 Instructions :</strong><br>
+            1. Clique sur le bouton ci-dessus<br>
+            2. L'image sera téléchargée automatiquement<br>
+            3. Déplace-la dans : <code>/home/luca/travail_cesi/extension_chrome/chrome_theme/</code><br>
+            4. Recharge le thème dans chrome://extensions/
+        </div>
+    </div>
+    
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Fond noir
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        // Fonction pour créer un gradient radial
+        function drawRadialGradient(x, y, radius, r, g, b, opacity) {
+            const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+            gradient.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${opacity})`);
+            gradient.addColorStop(0.5, `rgba(${r}, ${g}, ${b}, ${opacity * 0.5})`);
+            gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        
+        // Gradient bleu en haut à gauche
+        drawRadialGradient(canvas.width * 0.2, -canvas.height * 0.5, canvas.width * 0.4, 59, 130, 246, 0.15);
+        
+        // Gradient violet en bas à droite
+        drawRadialGradient(canvas.width * 0.8, canvas.height * 1.5, canvas.width * 0.4, 147, 51, 234, 0.15);
+        
+        // Gradient rose au centre
+        drawRadialGradient(canvas.width * 0.5, canvas.height * 0.5, canvas.width * 0.5, 236, 72, 153, 0.08);
+        
+        function downloadImage() {
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'theme_frame.png';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                // Message de confirmation
+                const info = document.querySelector('.info');
+                info.innerHTML = '<strong style="color: #4ade80;">✅ Image téléchargée avec succès !</strong><br>Déplace-la maintenant dans le dossier chrome_theme/ et recharge le thème.';
+            });
+        }
+        
+        // Auto-téléchargement au chargement de la page (optionnel)
+        // setTimeout(downloadImage, 1000);
+    </script>
+</body>
+</html>

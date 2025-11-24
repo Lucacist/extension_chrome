@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Nouvel onglet</title>
+    <style>
+        /* ========================================
+           STYLES POUR LA PAGE NOUVEL ONGLET
+           Design moderne avec effet glassmorphism (verre dépoli) style Apple
+        ======================================== */
+
+        /* --- FOND SOMBRE iOS 18 --- */
+        body {
+            /* Fond noir profond avec dégradés subtils iOS 18 */
+            background: #000000;
+            background-image: 
+                radial-gradient(ellipse at top left, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(147, 51, 234, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at center, rgba(236, 72, 153, 0.08) 0%, transparent 70%);
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', sans-serif;
+            
+            /* Centre tout le contenu */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* --- EFFET DE PARTICULES FLOTTANTES (optionnel) --- */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: float 20s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-50px, -50px); }
+        }
+
+        /* --- CONTENEUR PRINCIPAL --- */
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 600px;
+            
+            /* Animation d'apparition */
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- LOGO GOOGLE COLORÉ --- */
+        .logo {
+            font-size: 96px;
+            font-weight: 500;
+            margin-bottom: 48px;
+            letter-spacing: -5px;
+            user-select: none;
+            text-align: center;
+            
+            /* Ombre portée douce pour le texte */
+            text-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            
+            /* Animation au survol */
+            transition: transform 0.3s ease, letter-spacing 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.02);
+            letter-spacing: -3px;
+        }
+        
+        /* Couleurs du logo Google (chaque lettre) */
+        .logo span:nth-child(1) { color: #4285f4; }  /* G - Bleu */
+        .logo span:nth-child(2) { color: #ea4335; }  /* o - Rouge */
+        .logo span:nth-child(3) { color: #fbbc05; }  /* o - Jaune */
+        .logo span:nth-child(4) { color: #4285f4; }  /* g - Bleu */
+        .logo span:nth-child(5) { color: #34a853; }  /* l - Vert */
+        .logo span:nth-child(6) { color: #ea4335; }  /* e - Rouge */
+
+        /* --- BARRE DE RECHERCHE --- */
+        form {
+            width: 100%;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        .search-container {
+            position: relative;
+            width: 100%;
+        }
+
+        /* Champ de saisie avec effet verre iOS 18 Dark */
+        input[type="text"] {
+            width: 100%;
+            padding: 18px 24px;
+            padding-left: 56px;
+            
+            /* Style visuel iOS 18 Dark */
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            
+            /* EFFET GLASSMORPHISM iOS 18 DARK */
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(50px) saturate(200%);
+            -webkit-backdrop-filter: blur(50px) saturate(200%);
+            
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 400;
+            
+            outline: none;
+            box-sizing: border-box;
+            
+            /* Ombre iOS 18 + reflet interne subtil */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4),
+                        inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+                        0 0 0 0.5px rgba(255, 255, 255, 0.05);
+            
+            /* Animation de transition fluide */
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Placeholder style iOS */
+        input[type="text"]::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Au focus - Style iOS 18 avec halo bleu */
+        input[type="text"]:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5),
+                        inset 0 1px 0 0 rgba(255, 255, 255, 0.15),
+                        0 0 20px rgba(59, 130, 246, 0.1),
+                        0 0 0 3px rgba(59, 130, 246, 0.3);
+            transform: translateY(-1px);
+        }
+
+        /* Icône loupe */
+        .search-icon {
+            position: absolute;
+            left: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            fill: rgba(255, 255, 255, 0.6);
+            
+            /* Animation au focus de l'input */
+            transition: fill 0.3s ease, transform 0.3s ease;
+        }
+
+        /* Change la couleur de la loupe quand l'input est focus */
+        input[type="text"]:focus + .search-icon {
+            fill: rgba(255, 255, 255, 0.9);
+            transform: translateY(-50%) scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Conteneur principal avec effet verre dépoli -->
+    <div class="container">
+        <!-- Logo Google avec lettres colorées -->
+        <div class="logo">
+            <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+        </div>
+
+        <!-- Formulaire de recherche (envoie vers Google) -->
+        <form action="https://www.google.com/search" method="GET">
+            <div class="search-container">
+                <!-- Champ de recherche -->
+                <input type="text" name="q" placeholder="Recherche Google ou saisissez une URL" autofocus autocomplete="off">
+                <!-- Icône loupe -->
+                <svg class="search-icon" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path>
+                </svg>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

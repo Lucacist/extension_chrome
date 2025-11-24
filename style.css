@@ -1,0 +1,391 @@
+/* ========================================
+   STYLES POUR GOOGLE.COM - iOS 18 Dark Theme
+   Design fidèle à iOS 18 avec glassmorphism et thème sombre
+   Ce fichier est injecté automatiquement sur google.com et google.fr
+======================================== */
+
+/* --- FOND SOMBRE iOS 18 --- */
+/* Fond noir profond avec subtil dégradé, style iOS 18 */
+body, html {
+    background: #000000 !important;
+    background-image: 
+        radial-gradient(ellipse at top left, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at bottom right, rgba(147, 51, 234, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at center, rgba(236, 72, 153, 0.08) 0%, transparent 70%) !important;
+    background-attachment: fixed !important;
+    color: #ffffff !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', sans-serif !important;
+    min-height: 100vh !important;
+}
+
+/* Force le fond noir sur TOUS les éléments de la page d'accueil Google */
+.o3j99, .qarstb, .LX3sZb, .c93Gbe, .uU7dJb, .SSwjIe, .RNNXgb {
+    background: transparent !important;
+}
+
+/* Container principal et tous les wrappers */
+#viewport, .ctr-p, #main, .jhp, #searchform, .A8SBwf {
+    background: transparent !important;
+}
+
+/* Force le fond sur tous les divs principaux */
+body > div {
+    background: transparent !important;
+}
+
+/* Override spécifique pour le gradient violet */
+div[style*="background"], div[style*="gradient"] {
+    background: transparent !important;
+}
+
+/* --- SUPPRESSION DES ÉLÉMENTS INDÉSIRABLES --- */
+/* Cache TOUTE la barre en bas de Google (footer) - ULTRA AGRESSIF */
+#footer, footer, 
+.o3AwDd, .gEUVJe, .KxwPGc, .SSwjIe, .KxwPGc.iTjxkf,
+.fbar, #fbar, .fbar-container,
+div[jsname="bN97Pc"], div[jsname="gZjhIf"],
+.gb_Vd, .gb_Wd, .gb_Xd, .gb_Yd, .gb_Zd,
+/* Sélecteurs additionnels pour la barre "Ma Page Google Personnalisée" */
+div[style*="position: fixed"][style*="bottom"],
+div[style*="position:fixed"][style*="bottom"],
+.EWZcud, .TjcpUd, .OvQkSb, .MUFPAc, .cF4V5c, .RNmpje {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    position: absolute !important;
+    bottom: -9999px !important;
+}
+
+/* Cache les liens vers Chrome Web Store */
+a[href*="chrome.google.com/webstore"],
+a[href*="chromewebstore.google.com"],
+a[href*="Ma Page Google Personnalisée"] {
+    display: none !important;
+}
+
+/* Cache le bouton "Personnaliser Chrome" et tous les boutons similaires */
+button[aria-label*="Personnaliser"],
+button[aria-label*="Customize"],
+button[aria-label*="Customise"],
+button[jsname], 
+.RNmpje, .FPdoLc.lJ9FBc button {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Cache TOUS les divs en position fixed en bas de page */
+body > div[style*="bottom: 0"],
+body > div[style*="bottom:0"] {
+    display: none !important;
+}
+
+/* Sélecteur nucléaire : cache le dernier div du body s'il contient un lien */
+body > div:last-of-type:has(a[href*="chrome"]) {
+    display: none !important;
+}
+
+/* --- LOGO GOOGLE --- */
+/* Style le logo Google avec ombre */
+.lnXdpd {
+    filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.3)) !important;
+}
+
+/* --- BARRE DE RECHERCHE PRINCIPALE (Page d'accueil) --- */
+/* Style iOS 18 Dark - Barre de recherche avec glassmorphism sombre */
+.RNNXgb, .SDkEP {
+    background: rgba(255, 255, 255, 0.08) !important;
+    backdrop-filter: blur(50px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(50px) saturate(200%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 28px !important;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+        0 0 0 0.5px rgba(255, 255, 255, 0.05) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.RNNXgb:hover, .SDkEP:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.15),
+        0 0 20px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Conteneur de la barre de recherche */
+.a4bIc {
+    background: transparent !important;
+}
+
+/* Input de recherche */
+.gLFyf, .a4bIc input {
+    color: #ffffff !important;
+    background: transparent !important;
+}
+
+/* Placeholder de la barre de recherche */
+.gLFyf::placeholder {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Icônes dans la barre de recherche (loupe, micro, etc.) */
+.nDcEnd, .Gdd5U {
+    filter: brightness(0) invert(1) !important;  /* Rend les icônes blanches */
+}
+
+/* --- BOUTONS "Recherche Google" et "J'ai de la chance" --- */
+/* Style iOS 18 Dark - Boutons avec effet verre sombre */
+.FPdoLc input[type="submit"], .FPdoLc center input {
+    background: rgba(255, 255, 255, 0.06) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 14px !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    padding: 10px 24px !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+.FPdoLc input[type="submit"]:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    transform: scale(1.02) !important;
+    box-shadow: 
+        0 8px 20px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+        0 0 20px rgba(59, 130, 246, 0.15) !important;
+}
+
+.FPdoLc input[type="submit"]:active {
+    transform: scale(0.98) !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* --- RÉSULTATS DE RECHERCHE --- */
+/* Conteneur principal des résultats */
+#search, #rso {
+    background: transparent !important;
+}
+
+/* Chaque résultat de recherche - iOS 18 Dark Cards */
+.g, .Ww4FFb, .hlcw0c {
+    background: rgba(255, 255, 255, 0.04) !important;
+    backdrop-filter: blur(30px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(150%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 16px !important;
+    padding: 16px 20px !important;
+    margin-bottom: 12px !important;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.05) !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Effet au survol des résultats - Animation subtile iOS */
+.g:hover, .Ww4FFb:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 
+        0 15px 40px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+        0 0 30px rgba(59, 130, 246, 0.05) !important;
+}
+
+/* --- LIENS --- */
+/* Titres des résultats - Style iOS 18 */
+a h3, .LC20lb {
+    color: rgba(255, 255, 255, 0.95) !important;
+    font-weight: 600 !important;
+    font-size: 18px !important;
+    letter-spacing: -0.01em !important;
+}
+
+/* URLs - Style discret iOS */
+.tjvcx, cite {
+    color: rgba(255, 255, 255, 0.5) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+/* Tous les autres liens - Bleu iOS */
+a {
+    color: #0A84FF !important;  /* Bleu iOS */
+    text-decoration: none !important;
+}
+
+a:hover {
+    color: #409CFF !important;
+    text-decoration: underline !important;
+}
+
+a:visited {
+    color: #BF5AF2 !important;  /* Violet iOS pour liens visités */
+}
+
+/* --- DESCRIPTIONS --- */
+/* Texte des descriptions - Style iOS 18 */
+.VwiC3b, .yXK7lf, .MUxGbd {
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    font-weight: 400 !important;
+}
+
+/* --- BARRE DE NAVIGATION (En haut avec Images, Vidéos, etc.) --- */
+/* Style iOS 18 Dark - Segmented Control */
+.hdtb-mitem {
+    background: transparent !important;
+    color: rgba(255, 255, 255, 0.6) !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 8px 16px !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.hdtb-mitem:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.hdtb-msel {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(20px) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Conteneur de la barre de navigation */
+.hdtb-mn-cont {
+    background: rgba(0, 0, 0, 0.5) !important;
+    backdrop-filter: blur(50px) saturate(180%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* --- FOOTER --- */
+/* Pied de page avec effet verre */
+.gEUVJe, .o3AwDd {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(15px) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* --- SUGGESTIONS DE RECHERCHE --- */
+/* Dropdown des suggestions - iOS 18 Dark */
+.erkvQe, .aajZCb {
+    background: rgba(30, 30, 30, 0.95) !important;
+    backdrop-filter: blur(50px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(50px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 16px !important;
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.05) !important;
+    overflow: hidden !important;
+}
+
+.sbct {
+    color: rgba(255, 255, 255, 0.9) !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 12px 16px !important;
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.sbct:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.sbct.sbhl {
+    background: rgba(59, 130, 246, 0.2) !important;
+}
+
+/* --- CARTES D'INFORMATION (Knowledge Graph) --- */
+/* Style iOS 18 Dark pour les widgets d'information */
+.kp-wholepage, .osrp-blk {
+    background: rgba(255, 255, 255, 0.05) !important;
+    backdrop-filter: blur(40px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(40px) saturate(150%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 20px !important;
+    color: #ffffff !important;
+    box-shadow: 
+        0 15px 40px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.05) !important;
+    padding: 20px !important;
+}
+
+/* --- ÉLÉMENTS ADDITIONNELS iOS 18 --- */
+/* Scrollbar personnalisée style iOS */
+::-webkit-scrollbar {
+    width: 8px !important;
+    height: 8px !important;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02) !important;
+    border-radius: 10px !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-radius: 10px !important;
+    border: 2px solid transparent !important;
+    background-clip: content-box !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Animation d'entrée iOS */
+@keyframes slideInFromBottom {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.g, .Ww4FFb, .hlcw0c {
+    animation: slideInFromBottom 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Focus states iOS */
+input:focus, textarea:focus {
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3) !important;
+}
+
+/* Selection color iOS */
+::selection {
+    background: rgba(59, 130, 246, 0.3) !important;
+    color: #ffffff !important;
+}
+
+::-moz-selection {
+    background: rgba(59, 130, 246, 0.3) !important;
+    color: #ffffff !important;
+}
