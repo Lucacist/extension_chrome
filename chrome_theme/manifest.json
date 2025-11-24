@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "iOS 18 Dark Theme",
-  "version": "2.1",
-  "description": "Thème Chrome noir style iOS 18 avec dégradé et icônes blanches",
+  "version": "2.2",
+  "description": "Thème Chrome noir style iOS 18 avec dégradé bleu/violet",
   
   "theme": {
     "images": {
@@ -10,33 +10,33 @@
     },
     
     "colors": {
-      "frame": [0, 0, 0],
-      "frame_inactive": [0, 0, 0],
-      "frame_incognito": [0, 0, 0],
-      "frame_incognito_inactive": [0, 0, 0],
+      "frame": [15, 20, 35],
+      "frame_inactive": [10, 15, 25],
+      "frame_incognito": [15, 20, 35],
+      "frame_incognito_inactive": [10, 15, 25],
       
-      "toolbar": [0, 0, 0],
+      "toolbar": [15, 20, 35],
       "tab_text": [255, 255, 255],
-      "tab_background_text": [200, 200, 200],
+      "tab_background_text": [200, 210, 230],
       "bookmark_text": [255, 255, 255],
       
       "ntp_background": [0, 0, 0],
       "ntp_text": [255, 255, 255],
-      "ntp_link": [10, 132, 255],
+      "ntp_link": [100, 150, 255],
       
       "button_background": [255, 255, 255, 0.1],
       
-      "background_tab": [255, 255, 255, 0.05],
-      "background_tab_inactive": [255, 255, 255, 0.02],
-      "background_tab_incognito": [255, 255, 255, 0.05],
-      "background_tab_incognito_inactive": [255, 255, 255, 0.02],
+      "background_tab": [30, 40, 60],
+      "background_tab_inactive": [20, 25, 40],
+      "background_tab_incognito": [30, 40, 60],
+      "background_tab_incognito_inactive": [20, 25, 40],
       
-      "tab_background_text_inactive": [180, 180, 180],
+      "tab_background_text_inactive": [160, 170, 190],
       "tab_background_text_incognito": [255, 255, 255],
-      "tab_background_text_incognito_inactive": [180, 180, 180],
+      "tab_background_text_incognito_inactive": [160, 170, 190],
       
       "omnibox_text": [255, 255, 255],
-      "omnibox_background": [20, 20, 20]
+      "omnibox_background": [25, 35, 50]
     },
     
     "tints": {
